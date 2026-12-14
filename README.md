@@ -1,81 +1,103 @@
-# Vehicle Service Management System – Backend
+<div align="center">
 
-REST API for a vehicle service centre, developed as a group project for the Internet and Web Technologies (IWT) module at SLIIT. It supports customer accounts, vehicles, service bookings, service packages, spare parts inventory, suppliers, staff and customer reviews.
+# Vehicle Service Management System (Backend)
+
+**REST API for a vehicle service centre: customer bookings, service packages, inventory, suppliers, staff and reviews.**
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge)
+
+</div>
+
+---
+
+## Overview
+
+This is the backend of our second-year **Internet & Web Technologies (IWT)** team project at **SLIIT**. It gives a vehicle service centre one system for customers, bookings, service packages, stock and staff.
 
 ## Features
 
-- User registration and login with JWT access and refresh tokens, password hashing (bcrypt) and request validation (Yup)
-- Customer vehicle records
-- Service appointment booking
-- Service packages and package bookings
-- Spare parts inventory and supplier management
-- Employee management
-- Customer reviews and service help requests
-- Email notifications (Nodemailer)
+| Module | What it does |
+|---|---|
+| Authentication | Register and log in with JWT access and refresh tokens, hashed passwords (bcrypt), Yup validation |
+| Users | Customer profiles and account management |
+| Vehicles | Register and manage customer vehicles |
+| Bookings | Book service appointments |
+| Service packages | Create service packages and book them |
+| Inventory | Track spare parts and stock |
+| Suppliers | Manage supplier details |
+| Employees | Manage service centre staff |
+| Reviews | Customer ratings and feedback |
+| Service help requests | Customers ask for help with a service issue |
+| Email | Notification emails with Nodemailer |
 
-## Technologies
+## Tech Stack
 
-- Node.js and Express
-- MongoDB with Mongoose
-- JSON Web Tokens, bcrypt, cookie-parser, CORS
-- Yup, Nodemailer
+- **Runtime:** Node.js, Express
+- **Database:** MongoDB with Mongoose
+- **Security:** JSON Web Tokens, bcrypt, cookie-parser, CORS
+- **Validation:** Yup
+- **Email:** Nodemailer
 
-## Getting started
+## Getting Started
 
 ~~~bash
 cd backend
 npm install
 ~~~
 
-Create a `.env` file in the `backend` folder:
+Create a `.env` file in `backend/`:
 
 ~~~env
 PORT=8000
-MONGO_URL=<your MongoDB connection string>
-OPENAI_API_KEY=<required only for the chat feature>
+MONGO_URL=your_mongodb_connection_string
+OPENAI_API_KEY=your_openai_key   # only if you use the chat feature
 ~~~
 
-Start the server:
+Then start the server:
 
 ~~~bash
-npm run start-dev   # development, with nodemon
-npm start           # production
+npm run start-dev   # with nodemon
+# or
+npm start
 ~~~
 
-The API runs at `http://localhost:8000`.
+The API runs on **http://localhost:8000**.
 
-## API endpoints
+## API Routes
 
-All endpoints are prefixed with `/api/v1`.
+All routes start with `/api/v1`:
 
-| Endpoint | Description |
+| Route | Purpose |
 |---|---|
-| `/auth` | Registration, login and token refresh |
+| `/auth` | Register, login, token refresh |
 | `/users` | User accounts |
 | `/vehicle` | Vehicles |
 | `/booking` | Service bookings |
-| `/package`, `/packageBooking` | Service packages and package bookings |
-| `/inventory` | Spare parts inventory |
+| `/package` · `/packageBooking` | Service packages and package bookings |
+| `/inventory` | Spare parts stock |
 | `/supplier` | Suppliers |
-| `/employee` | Employees |
-| `/review` | Customer reviews |
-| `/service-help-requests` | Service help requests |
+| `/employee` | Staff |
+| `/review` | Reviews |
+| `/service-help-requests` | Help requests |
 | `/email` | Email notifications |
 
-## Project structure
+## Project Structure
 
 ~~~
 backend/
-  Controllers/   Request handlers
-  Routes/        Express routes
-  models/        Mongoose schemas
-  Middleware/    Token verification and schema validation
-  Validations/   Yup validation schemas
-  Token/         JWT generation
-  Utils/         Response helpers
-  index.js       Application entry point
+├── Controllers/     # Request handlers for each module
+├── Routes/          # Express routers
+├── models/          # Mongoose schemas
+├── Middleware/      # Token checks and schema validation
+├── Validations/     # Yup schemas
+├── Token/           # JWT generation
+├── Utils/           # Response helpers
+└── index.js         # App entry point
 ~~~
 
-## Contributors
+## Team
 
-Developed by a SLIIT student team. Repository maintained by [Saveen Thathsara](https://github.com/SThathsara-u).
+Built as a SLIIT IWT group project. Repository maintained by **[Saveen Thathsara](https://github.com/SThathsara-u)**.
